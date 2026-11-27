@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "octanist": {
+      "type": "http",
+      "url": "https://octanist.com/api/mcp"
+    }
+  }
+}

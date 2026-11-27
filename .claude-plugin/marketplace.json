@@ -1,0 +1,17 @@
+{
+  "name": "octanist",
+  "owner": {
+    "name": "Octanist",
+    "url": "https://octanist.com"
+  },
+  "metadata": {
+    "description": "The official Octanist plugin: leads, ad spend and attribution in Claude."
+  },
+  "plugins": [
+    {
+      "name": "octanist",
+      "source": "./",
+      "description": "Ask about your leads, ad spend and attribution in Octanist: performance reports, lead review, agency overviews across client workspaces and tracking setup checks."
+    }
+  ]
+}

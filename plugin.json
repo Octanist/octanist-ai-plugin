@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "octanist",
+  "version": "1.0.0",
+  "description": "Ask about your leads, ad spend and attribution in Octanist: performance reports, lead review, agency overviews across client workspaces and tracking setup checks.",
+  "author": {
+    "name": "Octanist",
+    "url": "https://octanist.com"
+  },
+  "homepage": "https://octanist.com",
+  "license": "MIT",
+  "keywords": [
+    "leads",
+    "attribution",
+    "advertising",
+    "marketing",
+    "reporting",
+    "google-ads",
+    "meta-ads",
+    "conversion-tracking"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Octanist",
+        "shortDescription": "Lead tracking and attribution",
+        "longDescription": "Octanist records where your leads come from, follows them to qualified and won, and sends those outcomes back to your ad platforms. Connect it to ask questions about your own numbers: leads, qualified and won leads, revenue, ad spend, cost per lead and ROAS by channel, campaign, landing page or form; website traffic and phone calls; and what changed compared with an earlier period. You can look up and review individual leads, mark them qualified, won or lost, check whether your tracking and integrations are set up correctly, and read the Octanist documentation. Agencies can sign in once and work across every client workspace they manage. You need an Octanist account to use this plugin.",
+        "developerName": "Octanist",
+        "category": "Productivity",
+        "websiteURL": "https://octanist.com",
+        "supportURL": "https://octanist.com/contact/",
+        "privacyPolicyURL": "https://octanist.com/legal/privacy-policy/",
+        "termsOfServiceURL": "https://octanist.com/legal/terms-of-service/",
+        "defaultPrompt": [
+          "How did our leads and cost per lead develop over the last 30 days?",
+          "Which channels and campaigns brought the most qualified leads last month?",
+          "Go through my open leads from this week and tell me which look worth a call."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Headline numbers for a period",
+              "prompt": "How many leads did we get in the last 30 days, and how many of them were won?",
+              "tools_triggered": "get_report_options, run_lead_report",
+              "expected_behavior": "Runs a lead report for the last 30 days with total and won leads and states both numbers with the date range they cover."
+            },
+            {
+              "description": "Cost per lead by channel",
+              "prompt": "Which channel had the lowest cost per lead last month?",
+              "tools_triggered": "get_report_options, run_lead_report",
+              "expected_behavior": "Runs a lead report for last month broken down by channel with leads and cost per lead, names the paid channel with the lowest cost per lead and gives the figure in the organization's currency."
+            },
+            {
+              "description": "Look up individual leads",
+              "prompt": "Show me my five most recent open leads.",
+              "tools_triggered": "find_leads",
+              "expected_behavior": "Lists the five newest open leads with name, when they came in and where they came from. Does not change anything."
+            },
+            {
+              "description": "Setup check",
+              "prompt": "Is my tracking script receiving page views, and which integrations are connected?",
+              "tools_triggered": "get_workspace_setup",
+              "expected_behavior": "Reads the workspace setup and reports whether page views are coming in, the date of the last one, and each connected integration with its status."
+            },
+            {
+              "description": "Update a lead after confirmation",
+              "prompt": "Mark my most recent open lead as lost with the reason 'Not a fit'.",
+              "tools_triggered": "find_leads, update_lead",
+              "expected_behavior": "Finds the newest open lead, shows which lead it is, and after the user confirms marks it lost with the reason 'Not a fit'. Reports the result of the update."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General knowledge unrelated to the user's Octanist data",
+              "prompt": "What will the weather be like in Amsterdam tomorrow?"
+            },
+            {
+              "description": "Marketing writing that needs no account data",
+              "prompt": "Write a LinkedIn post with five tips for generating more B2B leads."
+            },
+            {
+              "description": "Industry benchmark question, not the user's own numbers",
+              "prompt": "What is a normal cost per lead for B2B software companies in general?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release: performance reports, lead review, agency overview across client workspaces and tracking setup checks."
+      }
+    }
+  }
+}

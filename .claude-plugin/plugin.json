@@ -1,0 +1,27 @@
+{
+  "name": "octanist",
+  "displayName": "Octanist",
+  "version": "1.0.0",
+  "description": "Ask about your leads, ad spend and attribution in Octanist: performance reports, lead review, agency overviews across client workspaces and tracking setup checks.",
+  "author": {
+    "name": "Octanist",
+    "url": "https://octanist.com"
+  },
+  "homepage": "https://octanist.com",
+  "license": "MIT",
+  "keywords": [
+    "leads",
+    "attribution",
+    "advertising",
+    "marketing",
+    "reporting",
+    "google-ads",
+    "meta-ads",
+    "conversion-tracking"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://octanist.com/docs/api-reference/mcp",
+  "supportUrl": "https://octanist.com/contact/",
+  "privacyPolicyUrl": "https://octanist.com/legal/privacy-policy/",
+  "termsOfServiceUrl": "https://octanist.com/legal/terms-of-service/"
+}
