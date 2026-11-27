@@ -8,6 +8,7 @@
     "url": "https://octanist.com"
   },
   "homepage": "https://octanist.com",
+  "repository": "https://github.com/Octanist/octanist-ai-plugin",
   "license": "MIT",
   "keywords": [
     "leads",
