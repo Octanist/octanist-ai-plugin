@@ -36,8 +36,8 @@
           "Which channels and campaigns brought the most qualified leads last month?",
           "Go through my open leads from this week and tell me which look worth a call."
         ],
-        "logo": "./assets/logo.png",
-        "composerIcon": "./assets/logo.png"
+        "logo": "./.claude-plugin/icon.png",
+        "composerIcon": "./.claude-plugin/icon.png"
       },
       "review": {
         "test_cases": {
