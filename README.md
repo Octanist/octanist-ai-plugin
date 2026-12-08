@@ -72,4 +72,4 @@ Without the plugin you can still connect the MCP server by hand; see the [MCP do
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE.md](LICENSE.md).
