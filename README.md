@@ -66,6 +66,38 @@ Marking a lead qualified or won sends a conversion to your connected ad platform
 
 Without the plugin you can still connect the MCP server by hand; see the [MCP documentation](https://octanist.com/docs/api-reference/mcp).
 
+## Building the ChatGPT bundle
+
+The ChatGPT plugin uses the root `plugin.json` and an `mcp.json` that says to sign in with OAuth. The Claude directory doesn't accept another tool's server list with OAuth settings in the repository, so `mcp.json` is kept here and only added when building the ZIP:
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "octanist": {
+      "type": "streamable-http",
+      "url": "https://octanist.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Save it as `mcp.json` next to `plugin.json`, build the ZIP, and delete `mcp.json` again so it isn't committed:
+
+```bash
+zip -r octanist-openai-plugin.zip plugin.json mcp.json skills assets README.md LICENSE.md -x '*.DS_Store'
+```
+
 ## Support
 
 [octanist.com/contact](https://octanist.com/contact/)
