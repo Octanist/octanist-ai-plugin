@@ -95,7 +95,7 @@ The ChatGPT plugin uses the root `plugin.json` and an `mcp.json` that says to si
 Save it as `mcp.json` next to `plugin.json`, build the ZIP, and delete `mcp.json` again so it isn't committed:
 
 ```bash
-zip -r octanist-openai-plugin.zip plugin.json mcp.json .claude-plugin/icon.png skills README.md LICENSE.md -x '*.DS_Store'
+zip -r octanist-openai-plugin.zip plugin.json mcp.json .claude-plugin skills README.md LICENSE.md
 ```
 
 ## Support
