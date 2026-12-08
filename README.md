@@ -68,7 +68,7 @@ Without the plugin you can still connect the MCP server by hand; see the [MCP do
 
 ## Building the ChatGPT bundle
 
-The ChatGPT plugin uses the root `plugin.json` and an `mcp.json` that says to sign in with OAuth. The Claude directory doesn't accept another tool's server list with OAuth settings in the repository, so `mcp.json` is kept here and only added when building the ZIP:
+The ChatGPT plugin uses the root `plugin.json` and an `mcp.json` that says to sign in with OAuth. The Claude directory doesn't accept another tool's server list with OAuth settings, or images, in the repository, so both are added only when building the ZIP. This is `mcp.json`:
 
 ```json
 {
@@ -92,7 +92,7 @@ The ChatGPT plugin uses the root `plugin.json` and an `mcp.json` that says to si
 }
 ```
 
-Save it as `mcp.json` next to `plugin.json`, build the ZIP, and delete `mcp.json` again so it isn't committed:
+Save it as `mcp.json` next to `plugin.json`, put the Octanist logo (a 500×500 PNG) in an `assets` folder under the name `plugin.json` gives it, build the ZIP, and delete both again so they aren't committed:
 
 ```bash
 zip -r octanist-openai-plugin.zip plugin.json mcp.json skills assets README.md LICENSE.md

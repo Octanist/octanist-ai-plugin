@@ -20,7 +20,6 @@
     "meta-ads",
     "conversion-tracking"
   ],
-  "icon": "./assets/logo.png",
   "documentationUrl": "https://octanist.com/docs/api-reference/mcp",
   "supportUrl": "https://octanist.com/contact/",
   "privacyPolicyUrl": "https://octanist.com/legal/privacy-policy/",
